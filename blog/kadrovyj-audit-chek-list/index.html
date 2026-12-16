@@ -426,16 +426,6 @@
   .checklist{ list-style:none; margin-left:0 !important; }
   .checklist li{ position:relative; padding-left:30px; }
   .checklist li::before{ content:""; position:absolute; left:0; top:5px; width:16px; height:16px; border:2px solid var(--accent-light); border-radius:5px; }
-  .checklist li{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .checklist li.on::before{ background:var(--accent-light); }
-  .checklist li.on::after{ content:""; position:absolute; left:6px; top:8px; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
-  .checklist li.on{ opacity:.6; }
-  .fines td:not(:first-child){ white-space:nowrap; }
-  .fines td:first-child{ min-width:220px; }
-  .audit-score{ margin-top:24px; padding:18px 20px; border:1px solid var(--glass-line); border-radius:14px; background:var(--glass-fill); }
-  .audit-score b.big{ font-size:22px; }
-  .audit-score p{ margin-top:8px !important; }
-  .audit-score button{ margin-top:10px; background:none; border:0; padding:0; font:inherit; font-size:14px; color:var(--text-mute); text-decoration:underline; cursor:pointer; }
 
   /* ---------- калькулятор ---------- */
   .calc{ margin-top:22px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3); border-radius:20px; padding:22px; }
@@ -550,8 +540,7 @@
     <h1>Кадровый аудит своими силами. <em>Чек-лист на один вечер.</em></h1>
     <p class="lead">Кадровый аудит — это проверка документов по сотрудникам и того, как устроена работа с людьми. Первую часть можно пройти самому за один вечер по чек-листу ниже. Но самые дорогие находки обычно не в документах: на одном аудите я нашёл переплату по зарплатам 1 100 000 ₽ в месяц.</p>
     <p class="meta"><a href="/obo-mne/" rel="author">Игнатий Филатов</a>, HRBP · 8 октября 2026 · обновлено 16 декабря 2026 · 7 мин чтения</p>
-    <nav class="toc" aria-label="Содержание"><b>Содержание</b><ol><li><a href="#s1">Что такое кадровый аудит и зачем он нужен</a></li><li><a href="#s2">Чек-лист: обязательные документы компании</a></li><li><a href="#s3">Чек-лист: документы по каждому сотруднику</a></li><li><a href="#s4">Чек-лист: время, деньги и отпуска</a></li><li><a href="#s4a">Чек-лист: аудит архива кадровых документов</a></li><li><a href="#s5">Чек-лист: HR-процессы и деньги</a></li><li><a href="#s5b">Штрафы за кадровые нарушения</a></li>
-<li><a href="#s6">С чего начать кадровый аудит</a></li><li><a href="#s7">Когда звать специалиста</a></li></ol></nav>
+    <nav class="toc" aria-label="Содержание"><b>Содержание</b><ol><li><a href="#s1">Что такое кадровый аудит и зачем он нужен</a></li><li><a href="#s2">Чек-лист: обязательные документы компании</a></li><li><a href="#s3">Чек-лист: документы по каждому сотруднику</a></li><li><a href="#s4">Чек-лист: время, деньги и отпуска</a></li><li><a href="#s4a">Чек-лист: аудит архива кадровых документов</a></li><li><a href="#s5">Чек-лист: HR-процессы и деньги</a></li><li><a href="#s5b">Сколько стоит каждое «нет»: штрафы за кадровые нарушения</a></li><li><a href="#s6">С чего начать кадровый аудит</a></li><li><a href="#s7">Когда звать специалиста</a></li></ol></nav>
 
     <article class="prose">
 
@@ -807,6 +796,18 @@
   })();
 </script>
 
+<style>
+  .checklist li{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .checklist li.on::before{ background:var(--accent-light); }
+  .checklist li.on::after{ content:""; position:absolute; left:6px; top:8px; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .checklist li.on{ opacity:.6; }
+  .fines td:not(:first-child){ white-space:nowrap; }
+  .fines td:first-child{ min-width:220px; }
+  .audit-score{ margin-top:24px; padding:18px 20px; border:1px solid var(--glass-line); border-radius:14px; background:var(--glass-fill); }
+  .audit-score b.big{ font-size:22px; }
+  .audit-score p{ margin-top:8px !important; }
+  .audit-score button{ margin-top:10px; background:none; border:0; padding:0; font:inherit; font-size:14px; color:var(--text-mute); text-decoration:underline; cursor:pointer; }
+</style>
 <script>
 (function(){
   var K='sc_audit_checklist_v1', items=[].slice.call(document.querySelectorAll('.checklist li'));
@@ -833,5 +834,6 @@
   upd();
 })();
 </script>
+
 </body>
 </html>
