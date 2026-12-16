@@ -33,7 +33,7 @@
   "url": "https://strategi-consult.com/blog/kadrovyj-audit-chek-list/",
   "mainEntityOfPage": "https://strategi-consult.com/blog/kadrovyj-audit-chek-list/",
   "datePublished": "2026-10-08",
-  "dateModified": "2026-11-17",
+  "dateModified": "2026-12-16",
   "inLanguage": "ru-RU",
   "image": "https://strategi-consult.com/assets/og-image.jpeg",
   "author": {
@@ -61,6 +61,14 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Какой штраф за нарушения в кадровых документах?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "По ст. 5.27 КоАП РФ организация платит 30 000–50 000 ₽ за общее нарушение трудового законодательства и 50 000–100 000 ₽, если трудовой договор не оформлен или подменён договором подряда. За задержку зарплаты — 30 000–50 000 ₽ плюс компенсация сотруднику. Нарушения по охране труда (ст. 5.27.1) обходятся дороже: до 130 000 ₽ за допуск к работе без инструктажа."
+      }
+    },
     {
       "@type": "Question",
       "name": "Что проверяет кадровый аудит?",
@@ -418,6 +426,16 @@
   .checklist{ list-style:none; margin-left:0 !important; }
   .checklist li{ position:relative; padding-left:30px; }
   .checklist li::before{ content:""; position:absolute; left:0; top:5px; width:16px; height:16px; border:2px solid var(--accent-light); border-radius:5px; }
+  .checklist li{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .checklist li.on::before{ background:var(--accent-light); }
+  .checklist li.on::after{ content:""; position:absolute; left:6px; top:8px; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .checklist li.on{ opacity:.6; }
+  .fines td:not(:first-child){ white-space:nowrap; }
+  .fines td:first-child{ min-width:220px; }
+  .audit-score{ margin-top:24px; padding:18px 20px; border:1px solid var(--glass-line); border-radius:14px; background:var(--glass-fill); }
+  .audit-score b.big{ font-size:22px; }
+  .audit-score p{ margin-top:8px !important; }
+  .audit-score button{ margin-top:10px; background:none; border:0; padding:0; font:inherit; font-size:14px; color:var(--text-mute); text-decoration:underline; cursor:pointer; }
 
   /* ---------- калькулятор ---------- */
   .calc{ margin-top:22px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3); border-radius:20px; padding:22px; }
@@ -531,8 +549,9 @@
     <div class="eyebrow">Текучесть и HR-аудит</div>
     <h1>Кадровый аудит своими силами. <em>Чек-лист на один вечер.</em></h1>
     <p class="lead">Кадровый аудит — это проверка документов по сотрудникам и того, как устроена работа с людьми. Первую часть можно пройти самому за один вечер по чек-листу ниже. Но самые дорогие находки обычно не в документах: на одном аудите я нашёл переплату по зарплатам 1 100 000 ₽ в месяц.</p>
-    <p class="meta"><a href="/obo-mne/" rel="author">Игнатий Филатов</a>, HRBP · 8 октября 2026 · обновлено 17 ноября 2026 · 6 мин чтения</p>
-    <nav class="toc" aria-label="Содержание"><b>Содержание</b><ol><li><a href="#s1">Что такое кадровый аудит и зачем он нужен</a></li><li><a href="#s2">Чек-лист: обязательные документы компании</a></li><li><a href="#s3">Чек-лист: документы по каждому сотруднику</a></li><li><a href="#s4">Чек-лист: время, деньги и отпуска</a></li><li><a href="#s4a">Чек-лист: аудит архива кадровых документов</a></li><li><a href="#s5">Чек-лист: HR-процессы и деньги</a></li><li><a href="#s6">С чего начать кадровый аудит</a></li><li><a href="#s7">Когда звать специалиста</a></li></ol></nav>
+    <p class="meta"><a href="/obo-mne/" rel="author">Игнатий Филатов</a>, HRBP · 8 октября 2026 · обновлено 16 декабря 2026 · 7 мин чтения</p>
+    <nav class="toc" aria-label="Содержание"><b>Содержание</b><ol><li><a href="#s1">Что такое кадровый аудит и зачем он нужен</a></li><li><a href="#s2">Чек-лист: обязательные документы компании</a></li><li><a href="#s3">Чек-лист: документы по каждому сотруднику</a></li><li><a href="#s4">Чек-лист: время, деньги и отпуска</a></li><li><a href="#s4a">Чек-лист: аудит архива кадровых документов</a></li><li><a href="#s5">Чек-лист: HR-процессы и деньги</a></li><li><a href="#s5b">Штрафы за кадровые нарушения</a></li>
+<li><a href="#s6">С чего начать кадровый аудит</a></li><li><a href="#s7">Когда звать специалиста</a></li></ol></nav>
 
     <article class="prose">
 
@@ -542,7 +561,7 @@
 <li><b>Аудит кадровых документов</b> — всё ли оформлено по Трудовому кодексу. Защищает от штрафов трудовой инспекции и проигранных споров с бывшими сотрудниками.</li>
 <li><b>Аудит HR-процессов</b> — как устроены найм, адаптация, оплата и удержание людей. Показывает, где компания теряет деньги. Первые 30 минут такого <a href="/hr-audit/">HR-аудита</a> я провожу бесплатно.</li>
 </ul>
-<p>Первое — гигиена, второе — деньги. Ниже чек-листы для обоих. Пройдите их честно: если на пункт нет уверенного «да», это и есть находка.</p>
+<p>Первое — гигиена, второе — деньги. Ниже чек-листы для обоих. Пройдите их честно: если на пункт нет уверенного «да», это и есть находка. Отмечайте пункты прямо на странице — после последнего чек-листа я посчитаю, сколько находок получилось и что делать дальше.</p>
 
 <h2 id="s2">Чек-лист: обязательные документы компании</h2>
 <ul class="checklist">
@@ -616,6 +635,27 @@
 
 <div class="case"><div class="sec-label">Из практики</div>
 <p><b>Три главные ошибки, которые я вижу в шаблонных трудовых договорах.</b> <b>1. Зарплата раз в месяц.</b> По закону — не реже чем раз в полмесяца (ст. 136 ТК).</p><p><b>2. Нет оценки условий труда.</b> Если у вас производство, обязательно должна быть проведена специальная оценка условий труда и определён класс вредности. Он прописывается в трудовом договоре (ст. 57 ТК).</p><p><b>3. Удалёнщики на своей технике без компенсации.</b> Как правило, удалёнщики работают на своей технике, и по закону работодатель должен прописать в договоре компенсацию за её использование и износ (ст. 312.6 ТК).</p></div>
+<div class="audit-score" id="audit-score" aria-live="polite">
+<p><b>Ваш результат:</b> отмечено <b class="big" id="as-done">0</b> из <b id="as-total">0</b> пунктов.</p>
+<p id="as-verdict">Отметьте пункты, где у вас уверенное «да». Всё неотмеченное — ваши находки.</p>
+<button type="button" id="as-reset">Сбросить отметки</button>
+</div>
+
+<h2 id="s5b">Сколько стоит каждое «нет»: штрафы за кадровые нарушения</h2>
+<p>Большинство находок из чек-листов — это нарушения статей 5.27 и 5.27.1 КоАП РФ. Штраф начисляется за каждое нарушение, а иногда и за каждого сотрудника, поэтому три «мелочи» легко превращаются в сумму, которую уже не назовёшь мелкой.</p>
+<div class="tbl"><table class="fines">
+<tr><th>Нарушение</th><th>Организация</th><th>ИП</th><th>Руководитель</th></tr>
+<tr><td>Нарушение трудового законодательства в целом: нет локальных актов, график отпусков не утверждён, нет допсоглашений (ч. 1 ст. 5.27)</td><td>30 000–50 000 ₽</td><td>1 000–5 000 ₽</td><td>предупреждение или 1 000–5 000 ₽</td></tr>
+<tr><td>Не оформлен трудовой договор или вместо него договор подряда на постоянную работу (ч. 4 ст. 5.27)</td><td>50 000–100 000 ₽</td><td>5 000–10 000 ₽</td><td>10 000–20 000 ₽</td></tr>
+<tr><td>Зарплата не выплачена в срок или не полностью, включая «раз в месяц» вместо двух раз (ч. 6 ст. 5.27)</td><td>30 000–50 000 ₽</td><td>1 000–5 000 ₽</td><td>предупреждение или 10 000–20 000 ₽</td></tr>
+<tr><td>Повторно не оформили трудовой договор (ч. 5 ст. 5.27)</td><td>100 000–200 000 ₽</td><td>30 000–40 000 ₽</td><td>дисквалификация на 1–3 года</td></tr>
+<tr><td>Повторная задержка зарплаты (ч. 7 ст. 5.27)</td><td>50 000–100 000 ₽</td><td>10 000–30 000 ₽</td><td>20 000–30 000 ₽ или дисквалификация на 1–3 года</td></tr>
+<tr><td>Не проведена специальная оценка условий труда (ч. 2 ст. 5.27.1)</td><td>60 000–80 000 ₽</td><td>5 000–10 000 ₽</td><td>предупреждение или 5 000–10 000 ₽</td></tr>
+<tr><td>Допуск к работе без инструктажа и обучения по охране труда или без медосмотра (ч. 3 ст. 5.27.1)</td><td>110 000–130 000 ₽</td><td>15 000–25 000 ₽</td><td>15 000–25 000 ₽</td></tr>
+</table></div>
+<p>Кроме штрафа, за каждый день задержки зарплаты компания платит сотруднику компенсацию — не меньше 1/150 ключевой ставки ЦБ от суммы долга (ст. 236 ТК РФ). Суммы — по действующей редакции КоАП на декабрь 2026 года; перед проверкой сверьтесь с актуальным текстом.</p>
+<p>Отсюда и порядок работы: сначала закрывайте пункты из верхних строк таблицы, они самые дорогие.</p>
+
 <h2 id="s6">С чего начать кадровый аудит</h2>
 <ol>
 <li>Возьмите один вечер и пройдите все чек-листы, отмечая «нет» и «не уверен».</li>
@@ -655,6 +695,7 @@
       <div class="sec-label">FAQ</div>
       <h2 id="h-faq">Коротко: ответы на частые вопросы</h2>
       <div class="sec-body faq">
+<div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false">Какой штраф за нарушения в кадровых документах?<span aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>По ст. 5.27 КоАП РФ организация платит 30 000–50 000 ₽ за общее нарушение трудового законодательства и 50 000–100 000 ₽, если трудовой договор не оформлен или подменён договором подряда. За задержку зарплаты — 30 000–50 000 ₽ плюс компенсация сотруднику. Нарушения по охране труда (ст. 5.27.1) обходятся дороже: до 130 000 ₽ за допуск к работе без инструктажа.</p></div></div></div>
 <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false">Что проверяет кадровый аудит?<span aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Кадровые документы (договоры, приказы, локальные акты, табели, учёт отпусков), соблюдение Трудового кодекса и сроков отчётности, а в расширенном варианте — HR-процессы: найм, адаптацию, текучесть и зарплаты относительно рынка.</p></div></div></div>
 <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false">Можно ли провести кадровый аудит самостоятельно?<span aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Да, базовую проверку документов можно пройти по чек-листу. Но свежий взгляд со стороны обычно находит больше: свои ошибки замечать сложнее всего.</p></div></div></div>
 <div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false">Как провести аудит архива кадровых документов?<span aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Сверьте папки с описью и номенклатурой дел, проверьте, что документы по личному составу хранятся сроки по Перечню Росархива (приказ № 236 от 20.12.2019): трудовые договоры, личные карточки и приказы о приёме, переводе и увольнении — 50 лет, а если оформлены до 2003 года — 75 лет. Отдельно проверьте невостребованные трудовые книжки и акты об уничтожении документов с истёкшим сроком.</p></div></div></div>
@@ -766,5 +807,31 @@
   })();
 </script>
 
+<script>
+(function(){
+  var K='sc_audit_checklist_v1', items=[].slice.call(document.querySelectorAll('.checklist li'));
+  if(!items.length) return;
+  var st={}; try{ st=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
+  var done=document.getElementById('as-done'), total=document.getElementById('as-total'), verdict=document.getElementById('as-verdict'), sent=false;
+  total.textContent=items.length;
+  function upd(){
+    var n=0; items.forEach(function(li,i){ var on=!!st[i]; li.classList.toggle('on',on); li.setAttribute('aria-checked',on); if(on) n++; });
+    done.textContent=n; var f=items.length-n;
+    if(!n) verdict.innerHTML='Отметьте пункты, где у вас уверенное «да». Всё неотмеченное — ваши находки.';
+    else if(f<=2) verdict.innerHTML='Находок: <b>'+f+'</b>. Кадры в хорошем состоянии — закройте остаток и повторите проверку через квартал.';
+    else if(f<=5) verdict.innerHTML='Находок: <b>'+f+'</b>. Начните с тех, что есть в <a href="#s5b">таблице штрафов</a>: они самые дорогие. Это вполне можно закрыть своими силами за неделю.';
+    else verdict.innerHTML='Находок: <b>'+f+'</b>. Это уже повод для взгляда со стороны. Первые 30 минут <a href="/hr-audit/">HR-аудита</a> бесплатно — разберём, что закрывать первым. Если документы вести некому, есть <a href="/kadry/">кадровый учёт на аутсорсинге</a>.';
+    if(n>=10 && !sent && window.ym){ sent=true; try{ ym(113403420,'reachGoal','audit_checklist'); }catch(e){} }
+  }
+  items.forEach(function(li,i){
+    li.setAttribute('role','checkbox'); li.tabIndex=0;
+    function t(e){ if(e.target.closest('a')) return; st[i]=!st[i]; try{ localStorage.setItem(K,JSON.stringify(st)); }catch(_){} upd(); }
+    li.addEventListener('click',t);
+    li.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); t(e); } });
+  });
+  document.getElementById('as-reset').addEventListener('click',function(){ st={}; try{ localStorage.removeItem(K); }catch(_){} upd(); });
+  upd();
+})();
+</script>
 </body>
 </html>
