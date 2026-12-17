@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#EE6A1B"/>
-  <text x="16" y="22.5" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="17" font-weight="700" fill="white">И</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.i{fill:#000}.p{fill:#1F3FA8}.b{fill:#fff}@media(prefers-color-scheme:dark){.i{fill:#fff}.p{fill:#7D97FF}.b{fill:#000}}</style><path class="b" d="M10 5h32v12h12v42H10z"/><path class="i" fill-rule="evenodd" d="M8 3h34v14h14v44H8zM13.500 8.500v47h37V17H42V8.500z"/><path class="i" d="M20.98 23.5H27.89V36.85H28.1L37.13 23.5H43.02V49H36.11V35.62H35.94L26.73 49H20.98Z"/><path class="p" d="M42 3v14h14z"/></svg>
