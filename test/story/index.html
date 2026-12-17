@@ -1743,6 +1743,42 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
 .me.outl{height:calc(66%*1122/1088)}
 @media(max-width:1000px){.me.outl{height:auto;width:calc(min(88%,380px)*1052/984)}}
 .cmp{position:fixed;z-index:50;left:50%;bottom:18px;transform:translateX(-50%);display:flex;background:#fff;border:2px solid #000}.cmp a{color:#000;padding:12px 18px;font:700 15px/1 var(--grot);text-decoration:none;white-space:nowrap}.cmp a.on{background:#000;color:#fff}
+
+/* ---- Триместр 2 ---- */
+/* 340 листков: один листок = один кандидат. Фон рисует все 340, поверх 25 отмеченных (20 + 4 + 1) */
+.heap{--n:34;--m:10;grid-column:1/-1;position:relative;display:grid;grid-template:repeat(var(--m),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));aspect-ratio:34/12.4;margin-top:10px}
+.heap::before{content:"";position:absolute;inset:0;background:var(--ink-mute);opacity:.5;-webkit-mask:var(--sheet) 0 0/calc(100%/var(--n)) calc(100%/var(--m));mask:var(--sheet) 0 0/calc(100%/var(--n)) calc(100%/var(--m));--sheet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 25' preserveAspectRatio='none'%3E%3Cpath d='M3.5 3.5h13v18h-13zM6 8h8M6 11h8M6 14h5' fill='none' stroke='%23000'/%3E%3C/svg%3E")}
+.heap i{grid-area:var(--r)/var(--c);position:relative;z-index:1;margin:12% 16%;background:var(--ink-mute);transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .3s,opacity .3s}
+.heap .h5{background:var(--ink);transform:scale(1.45);transition-delay:.45s}
+.heap .h1{z-index:2;background:var(--pen);transform:scale(2.7) rotate(-7deg);box-shadow:0 3px 5px -1px #0006;transition-delay:.9s}
+.heap.pre i{transform:none;opacity:0}
+.heap-cap,.sift .sub{grid-column:1/-1;margin:0;font-size:16px!important;color:var(--ink-mute)}
+.content .card.sift{gap:10px 34px;align-content:space-between}.sf.d b{font-size:220px}.sift .sub{grid-column:1/4}.sift .card-hint{grid-column:4}
+.mx{margin:auto 0 0;display:grid}.mx div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.mx dt{font-size:16px;line-height:1.25}.mx dd{margin:0;font-weight:800;font-size:18px;white-space:nowrap}.mx-t dd{color:var(--pen)}.content .card .mx-c{font-size:13px!important;margin:6px 0 0;color:var(--ink-mute)}
+#metricsCard{display:flex;flex-direction:column}
+.content .retention-chart-labels .rt-s{color:var(--ink-mute)!important}
+/* живое расписание: не мельче 13 */
+.content #liveCal :is(.lc-times span,.lc-dow,.lc-foot,.lc-foot a,.lc-hit),.content #processCard :is(.lc-live,.cal-tz){font-size:13px!important;opacity:1}
+.content #liveCal .lc-blk{font-size:13px!important;line-height:1.3;padding:1px 5px}.content #liveCal .lc-hit::after{font-size:13px!important}
+@media(max-width:1000px){
+ .heap{--n:20;--m:17;aspect-ratio:20/21}.heap i{grid-area:var(--mr)/var(--mc)}.heap .h1{transform:scale(2.3) rotate(-7deg)}.heap.pre i{transform:none}
+ .content .card.sift{gap:18px}.sf.a b{font-size:34px}.sf.b b{font-size:44px}.sf.c b{font-size:60px}.sf.d b{font-size:120px}.sift .sub,.sift .card-hint{grid-column:1/-1}
+ #kbCard .kbr-cap{display:block!important}#kbCard .kb-long{display:inline!important}
+ /* узкие столбцы: серое само значит «занято», время занятости сюда не помещается */
+ .content #liveCal .lc-blk{font-size:0!important;background:var(--ink-mute)!important;border:0!important}
+ .content #liveCal .lc-foot::before{content:"Тёмное: занято";flex:1 0 100%}
+ /* «Не только найм» на телефоне: короткий список, подробности в окне */
+ .more .grid{gap:0!important}.more #solverCard{margin-bottom:28px}
+ .content .more .card:not(#solverCard){min-height:0;border:0!important;border-top:1px solid var(--line)!important;background:none!important;padding:18px 34px 18px 0!important;position:relative}
+ .content .more .card:not(#solverCard)::after{content:"→";display:block;position:absolute;right:4px;top:18px;left:auto;bottom:auto;width:auto;height:auto;background:none;font:800 20px/1 var(--grot);color:var(--pen)}
+ .more .card:not(#solverCard)>:not(.funnel-head):not(.custom-text),.more #customCard .custom-text>p{display:none!important}
+}
+@media(max-width:620px){.hc-l{display:none}}
+/* правки после первого просмотра */
+.main .settings{display:flex;flex-direction:column}.main .settings .calc-output{margin-top:auto!important}.main .settings .calc-output-val{font-size:34px!important;letter-spacing:-.04em;white-space:nowrap}.main .settings .calc-cta{align-self:flex-start}
+.mx{padding-top:16px}
+.content .tagrow :is(span,i),.content #aboutCard :is(.chip,.tag,.about-tags span){font-size:13px!important}
+@media(max-width:1000px){.content #liveCal .lc-foot::before{content:"Закрашено: занято"}.cases{padding-bottom:0}.content .more .card:not(#solverCard)::after{display:block!important;content:"→"!important;opacity:1!important}.main .settings .calc-output-val{font-size:28px!important}}
 </style>
 </head>
 <body>
@@ -1758,13 +1794,13 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
   <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
   <svg class="tt-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
 </button>
-  <a class="hdr-cta" href="https://t.me/HR_Ignatiy" target="_blank" rel="noopener">Аудит →</a>
+  <a class="hdr-cta" href="https://t.me/HR_Ignatiy" target="_blank" rel="noopener">Обсудить<span class="hc-l"> вакансию</span> →</a>
 </div></header>
 <section class="air" id="air" aria-label="Разделы">
   <div class="air-txt" id="top">
               <div class="eyebrow">Игнатий Филатов · HRBP-консультант</div>
               <h1><span class="h1-full">Закрою вашу вакансию</span><span class="h1-m"><span class="h1-l">Закрою вашу</span> <span class="h1-l">вакансию</span></span></h1>
-              <p class="hero-lead">До 30 000 ₽, оплата после выхода сотрудника</p>
+              <p class="hero-lead">До 30 000 ₽, оплата после выхода сотрудника</p>
               <a class="hero-cta" href="https://t.me/HR_Ignatiy" target="_blank" rel="noopener">Обсудить вакансию →</a>
             </div>
   <div class="field" id="field">
@@ -1774,9 +1810,9 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
     <svg class="wires" id="wires" aria-hidden="true"></svg>
     <nav class="tags" id="tags" aria-label="Услуги">
       <a class="t" data-k="naim" data-doc="resA1" data-open="funnelCard,funnelOverlay" href="/naim/"><b>Найм</b><span>−16,5 ч на вакансию</span></a>
-      <a class="t" data-k="onb" data-doc="contract" href="/onboarding/"><b>Онбординг и адаптация</b><span>первые 90 дней</span></a>
+      <a class="t" data-k="onb" data-doc="contract" href="/onboarding/"><b>Онбординг и адаптация</b><span>первые 90 дней</span></a>
       <a class="t" data-k="kdp" data-doc="timesheet" href="/kadry/"><b>Кадровый учёт</b><span>в 3 раза быстрее</span></a>
-      <a class="t" data-k="aud" data-doc="order" data-open="auditCard,auditOverlay" href="/hr-audit/"><b>HR-аудит</b><span>30 минут, бесплатно</span></a>
+      <a class="t" data-k="aud" data-doc="order" data-open="auditCard,auditOverlay" href="/hr-audit/"><b>HR-аудит</b><span>30 минут, бесплатно</span></a>
       <a class="t" data-k="ret" data-doc="report" data-open="retentionCard,retentionOverlay" href="#tekuchest"><b>Текучесть</b><span>почему уходят</span></a>
       <a class="t" data-k="kb" data-doc="memo" data-open="kbCard,kbOverlay" href="#baza-znanij"><b>База знаний</b><span>+16 ч руководителям</span></a>
       <a class="t" data-k="met" data-doc="report" data-open="metricsCard,metricsOverlay" href="#metriki"><b>HR-метрики</b><span>юнит-экономика</span></a>
@@ -1797,9 +1833,9 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
                   <p>Сколько платят конкуренты и где искать людей — чтобы оффер не проигрывал ещё до собеседования.</p>
                 </div>
                 <span class="mkt-go">Смотреть →</span>
-              </div></div></section><section class="step main"><div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="st-txt"><p class="when">Ищу</p><h2>Вы видите <span class="nw">3–5 финалистов,</span> а&nbsp;не 300 откликов</h2><p class="st-p">Отклики, звонки и первые собеседования беру на себя. Вы подключаетесь только к финалистам.</p></div><div class="st-sheets"><div class="card funnel-card sift" id="funnelCard" role="button" tabindex="0" aria-label="Как проходит найм: открыть подробнее" onclick="openFunnel(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFunnel(event)}">
+              </div></div></section><section class="step main"><div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="st-txt"><p class="when">Ищу</p><h2>Вы видите <span class="nw">3–5 финалистов,</span> а&nbsp;не 340 резюме</h2><p class="st-p">Отклики, звонки и первые собеседования беру на себя. Вы подключаетесь только к финалистам.</p></div><div class="st-sheets"><div class="card funnel-card sift" id="funnelCard" role="button" tabindex="0" aria-label="Как проходит найм: открыть подробнее" onclick="openFunnel(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFunnel(event)}">
 <div class="sf a"><b>340</b><span>резюме</span></div><div class="sf b"><b>25</b><span>первичных собеседований</span></div><div class="sf c"><b>3–5</b><span>собеседований с вами</span></div><div class="sf d"><b>1</b><span>вышел на работу</span></div>
-<p class="sub">Экономлю 16,5 часов на одной вакансии</p><div class="card-hint">Как это устроено →</div></div><div class="card dark2 settings anim-in" style="animation-delay:.1s;">
+<div class="heap" role="img" aria-label="340 листков, один листок это один кандидат. 25 тёмных дошли до первичного собеседования, 5 чёрных до встречи с вами, один синий вышел на работу."><i class="h1" style="--c:26;--r:3;--mc:14;--mr:5"></i><i class="h5" style="--c:14;--r:3;--mc:2;--mr:5"></i><i class="h5" style="--c:3;--r:2;--mc:17;--mr:2"></i><i class="h5" style="--c:24;--r:7;--mc:8;--mr:12"></i><i class="h5" style="--c:31;--r:2;--mc:5;--mr:4"></i><i class="h25" style="--c:34;--r:2;--mc:8;--mr:4"></i><i class="h25" style="--c:1;--r:1;--mc:1;--mr:1"></i><i class="h25" style="--c:6;--r:4;--mc:8;--mr:6"></i><i class="h25" style="--c:9;--r:4;--mc:11;--mr:6"></i><i class="h25" style="--c:13;--r:5;--mc:9;--mr:8"></i><i class="h25" style="--c:25;--r:5;--mc:1;--mr:9"></i><i class="h25" style="--c:5;--r:9;--mc:17;--mr:14"></i><i class="h25" style="--c:15;--r:10;--mc:1;--mr:17"></i><i class="h25" style="--c:3;--r:4;--mc:5;--mr:6"></i><i class="h25" style="--c:27;--r:6;--mc:17;--mr:10"></i><i class="h25" style="--c:17;--r:5;--mc:13;--mr:8"></i><i class="h25" style="--c:12;--r:1;--mc:12;--mr:1"></i><i class="h25" style="--c:15;--r:6;--mc:5;--mr:10"></i><i class="h25" style="--c:9;--r:7;--mc:13;--mr:11"></i><i class="h25" style="--c:34;--r:4;--mc:16;--mr:7"></i><i class="h25" style="--c:3;--r:10;--mc:9;--mr:16"></i><i class="h25" style="--c:34;--r:9;--mc:6;--mr:16"></i><i class="h25" style="--c:23;--r:5;--mc:19;--mr:8"></i><i class="h25" style="--c:10;--r:1;--mc:10;--mr:1"></i><i class="h25" style="--c:10;--r:9;--mc:2;--mr:15"></i></div><p class="heap-cap">Один листок — один кандидат. Пример одной вакансии.</p><p class="sub">Экономлю 16,5 часов на одной вакансии</p><div class="card-hint">Как это устроено →</div></div><div class="card dark2 settings anim-in" style="animation-delay:.1s;">
                 <h3 style="color:#f2f2f2;">Сколько это будет стоить</h3>
                 <div class="sub" style="color:#b8b8ba;">Ориентировочно — точную цифру назову на созвоне</div>
 
@@ -1811,7 +1847,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
                 </div>
 
                 <div class="calc-row">
-                  <div class="calc-row-lbl"><span id="calcQtyLabel">Сколько вакансий закрыть</span><b id="calcQtyVal">1 вакансия</b></div>
+                  <div class="calc-row-lbl"><span id="calcQtyLabel">Сколько вакансий закрыть</span><b id="calcQtyVal">1 вакансия</b></div>
                   <input type="range" min="1" max="10" value="1" id="calcQty" class="calc-slider" oninput="calcUpdate()">
                 </div>
 
@@ -1822,7 +1858,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
 
                 <div class="calc-output">
                   <div class="calc-output-lbl">Ориентировочно</div>
-                  <div class="calc-output-val" id="calcOutput">20 000 – 30 000 ₽</div>
+                  <div class="calc-output-val" id="calcOutput">20 000 – 30 000 ₽</div>
                 </div>
                 <a class="calc-cta" id="calcCta" href="https://wa.me/995557602599" target="_blank" rel="noopener">Обсудить точный расчёт →</a>
               </div></div></section><section class="step "><div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="st-txt"><p class="when">Человек вышел</p><h2>Платите только теперь</h2><p class="st-p">После того как специалист вышел на работу. До этого вы ничего не платите.</p></div><div class="st-sheets"><a class="card svc-card onb-card gc2 anim-in" style="animation-delay:.2s" id="kadryCard" href="/kadry/">
@@ -1834,9 +1870,9 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
               </div>
               <div class="kd-cap"><b>×3</b>меньше времени на кадровый учёт</div>
               <div class="card-hint">Подробнее →</div>
-            </a></div></section><section class="step three"><div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="st-txt"><p class="when">Первые 90 дней</p><h2>И делаю так, чтобы он не ушёл</h2><p class="st-p">Адаптация, ответы на одни и те же вопросы и разбор причин, если люди уходят.</p></div><div class="st-sheets"><a class="card svc-card onb-card anim-in" style="animation-delay:.5s" id="onbCard" href="/onboarding/">
+            </a></div></section><section class="step three"><div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="st-txt"><p class="when">Первые 90 дней</p><h2>И делаю так, чтобы он не ушёл</h2><p class="st-p">Адаптация, ответы на одни и те же вопросы и разбор причин, если люди уходят.</p></div><div class="st-sheets"><a class="card svc-card onb-card anim-in" style="animation-delay:.5s" id="onbCard" href="/onboarding/">
                 <h3>Онбординг</h3>
-                <div class="sub">Снижаю текучесть в первые 3 месяца</div>
+                <div class="sub">Снижаю текучесть в первые 3 месяца</div>
                 <div class="onb-track" aria-hidden="true">
                   <div class="onb-line"></div>
                   <div class="onb-pt"><i></i><span>1</span></div>
@@ -1892,12 +1928,12 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
                   <circle cx="10" cy="22" r="4.5" fill="#9a9a9d"/>
                   <circle cx="210" cy="74" r="4.5" fill="#195FE8"/>
                 </svg>
-                <div class="retention-chart-labels"><span>Было</span><span>Стало</span></div>
+                <div class="retention-chart-labels"><span>Было</span><span class="rt-s">схема</span><span>Стало</span></div>
               </div>
             </div></div></section></div><section class="cases"><h2>Уже закрыл</h2><div class="cs">
-<div><b>25 человек</b><h3>Новый отдел продаж</h3><p>Собрал целый отдел с нуля. Все вакансии закрыл сам.</p></div>
-<div><b>6 инженеров</b><h3>IT-команда, 40 человек</h3><p>За 5 недель. Раньше на такие позиции уходило по три месяца.</p></div>
-<div><b>10 вакансий</b><h3>Производство, 70 человек</h3><p>За полтора месяца. До этого пустовала каждая седьмая должность.</p></div></div></section><section class="who"><aside class="card about-mini funnel-card anim-in" id="aboutCard" role="button" tabindex="0" aria-label="Обо мне: открыть подробнее" onclick="openCardOverlay('aboutCard','aboutOverlay')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCardOverlay('aboutCard','aboutOverlay');}" style="animation-delay:.08s;">
+<div><b>25 человек</b><h3>Новый отдел продаж</h3><p>Собрал целый отдел с нуля. Все вакансии закрыл сам.</p></div>
+<div><b>6 инженеров</b><h3>IT-команда, 40 человек</h3><p>За 5 недель. Раньше на такие позиции уходило по три месяца.</p></div>
+<div><b>10 вакансий</b><h3>Производство, 70 человек</h3><p>За полтора месяца. До этого пустовала каждая седьмая должность.</p></div></div></section><section class="who"><aside class="card about-mini funnel-card anim-in" id="aboutCard" role="button" tabindex="0" aria-label="Обо мне: открыть подробнее" onclick="openCardOverlay('aboutCard','aboutOverlay')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCardOverlay('aboutCard','aboutOverlay');}" style="animation-delay:.08s;">
             <div class="about-mini-head">
               <h3>Обо мне</h3>
               <img class="face-av" src="/assets/people/av-calm.webp" alt="" width="240" height="240" loading="lazy">
@@ -1921,7 +1957,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
               <div class="cal-head">
                 <div class="cal-nav">Бесплатно</div>
                 <div class="cal-title">Как я работаю · 4 шага</div>
-                <div class="cal-nav">24 часа</div>
+                <div class="cal-nav">24 часа</div>
               </div>
               <div class="cal-grid">
                 <div></div>
@@ -1963,7 +1999,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
                 <div class="sub" style="color:#b8b8ba;">Отметьте, что болит, и я соберу решения под вашу ситуацию</div>
               </div>
               <div class="sv-tile-chips" aria-hidden="true">
-                <span class="on">По 2 месяца не могу закрыть вакансию</span>
+                <span class="on">По 2 месяца не могу закрыть вакансию</span>
                 <span>Одни и те же вопросы</span>
                 <span class="on">Данные о клиентах теряются</span>
                 <span>Новички уходят</span>
@@ -1974,7 +2010,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
               <div class="funnel-head">
                 <div>
                   <h3>Аудит процессов</h3>
-                  <div class="sub">Узнайте за 30 минут, где именно теряет деньги ваша компания</div>
+                  <div class="sub">Узнайте за 30 минут, где именно теряет деньги ваша компания</div>
                 </div>
               </div>
               <div class="audit-teaser">
@@ -1982,7 +2018,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
                 <div class="audit-teaser-list">
                   <div>Бесплатно</div>
                   <div>Конкретный план, не общие советы</div>
-                  <div>Ответ за 24 часа</div>
+                  <div>Ответ за 24 часа</div>
                 </div>
               </div>
             </div><div class="card svc-card  funnel-card anim-in" style="animation-delay:.42s" id="metricsCard" onclick="openCardOverlay('metricsCard','metricsOverlay')">
@@ -1994,7 +2030,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
               </div>
               <!-- MARKET RESEARCH: teaser inside the metrics band (opens its own window) -->
               
-            </div><div class="card dark svc-card funnel-card anim-in" style="animation-delay:.44s" id="hrbpCard" onclick="openCardOverlay('hrbpCard','hrbpOverlay')">
+            <dl class="mx"><div><dt>Приносит в месяц</dt><dd>250 000 ₽</dd></div><div><dt>Стоит с налогами и местом</dt><dd>130 000 ₽</dd></div><div class="mx-t"><dt>Остаётся компании</dt><dd>120 000 ₽</dd></div></dl><p class="mx-c">Пример: оклад 100 000 ₽</p></div><div class="card dark svc-card funnel-card anim-in" style="animation-delay:.44s" id="hrbpCard" onclick="openCardOverlay('hrbpCard','hrbpOverlay')">
               <div class="funnel-head">
                 <div>
                   <h3 style="color:#f2f2f2;">HRBP по подписке</h3>
@@ -2005,7 +2041,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
                 <img class="hrbp-person" src="/assets/people/3807.webp" srcset="/assets/people/3807-240.webp 240w, /assets/people/3807-360.webp 360w, /assets/people/3807.webp 479w" sizes="(max-width:620px) 26vw, 479px" alt="" width="479" height="700" loading="lazy">
                 <div class="hrbp-chart" role="img" aria-label="Экономия на HR-рутине копится: около 15 000 ₽ в месяц, 180 000 ₽ за год (по кейсам)">
                   <div class="hc-lbl">Экономия на&nbsp;HR-рутине</div>
-                  <div class="hc-val">180 000 ₽<small>за год, по кейсам</small></div>
+                  <div class="hc-val">180 000 ₽<small>за год, по кейсам</small></div>
                   <div class="hc-bars" aria-hidden="true"><i style="--i:0;--h:0.083"></i><i style="--i:1;--h:0.167"></i><i style="--i:2;--h:0.250"></i><i style="--i:3;--h:0.333"></i><i style="--i:4;--h:0.417"></i><i style="--i:5;--h:0.500"></i><i style="--i:6;--h:0.583"></i><i style="--i:7;--h:0.667"></i><i style="--i:8;--h:0.750"></i><i style="--i:9;--h:0.833"></i><i style="--i:10;--h:0.917"></i><i style="--i:11;--h:1.000"></i></div>
                   <div class="hc-axis" aria-hidden="true"><span>1 мес</span><span>12 мес</span></div>
                 </div>
@@ -2044,7 +2080,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
       <img class="hello-person" src="/assets/people/3625.webp" srcset="/assets/people/3625-480.webp 480w, /assets/people/3625-720.webp 720w, /assets/people/3625.webp 904w" sizes="(max-width:620px) 52vw, 904px" alt="Игнатий Филатов" width="904" height="1100" loading="lazy">
       <div class="hello-txt">
         <h2>Напишите мне — отвечу сам</h2>
-        <p>Без менеджеров и ботов: на сообщения отвечаю лично, в течение 24 часов. Беру 2–3 клиента в месяц — сейчас есть место.</p>
+        <p>Без менеджеров и ботов: на сообщения отвечаю лично, в течение 24 часов. Беру 2–3 клиента в месяц — сейчас есть место.</p>
         <div class="hello-btns">
           <a class="hello-btn" href="https://t.me/HR_Ignatiy" target="_blank" rel="noopener">Telegram</a>
           <a class="hello-btn ghost" href="https://wa.me/995557602599" target="_blank" rel="noopener">WhatsApp</a>
@@ -2076,17 +2112,17 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <div class="funnel-close" onclick="closeCardOverlay('auditCard','auditOverlay')">✕</div>
       </div>
       <div class="audit-letter">
-        <p>Я беру 2–3 клиента в месяц. Прежде чем браться за задачу, мне нужно понять, смогу ли я вам помочь. Для этого хватает 30 минут разговора.</p>
+        <p>Я беру 2–3 клиента в месяц. Прежде чем браться за задачу, мне нужно понять, смогу ли я вам помочь. Для этого хватает 30 минут разговора.</p>
         <p>Поэтому звонок бесплатный. Я смотрю на вашу ситуацию, вы смотрите на меня. В конце вы знаете, где теряете деньги, что с этим делать и сколько это стоит.</p>
       </div>
 
       <div class="funnel-page-section">
         <p class="audit-q-lead">Ответьте на четыре вопроса. Если хотя бы на один ответ «да», на созвоне есть что разобрать.</p>
         <div class="audit-qs" id="auditQs">
-          <div class="audit-q"><div class="audit-qq">Вакансия висит дольше месяца?</div><div class="audit-qa">При ручном сорсинге вакансия закрывается около 5 недель. В кейсе геймдев-команды срок сократили до 3 недель.</div><div class="audit-yn"><button type="button" data-v="y" aria-pressed="false">Да</button><button type="button" data-v="n" aria-pressed="false">Нет</button></div></div>
-          <div class="audit-q"><div class="audit-qq">Новички уходят в первые три месяца?</div><div class="audit-qa">~30% людей хотя бы раз уходили с новой работы в первые 90 дней. <span class="audit-src">Jobvite, 2018</span></div><div class="audit-yn"><button type="button" data-v="y" aria-pressed="false">Да</button><button type="button" data-v="n" aria-pressed="false">Нет</button></div></div>
+          <div class="audit-q"><div class="audit-qq">Вакансия висит дольше месяца?</div><div class="audit-qa">При ручном сорсинге вакансия закрывается около 5 недель. В кейсе геймдев-команды срок сократили до 3 недель.</div><div class="audit-yn"><button type="button" data-v="y" aria-pressed="false">Да</button><button type="button" data-v="n" aria-pressed="false">Нет</button></div></div>
+          <div class="audit-q"><div class="audit-qq">Новички уходят в первые три месяца?</div><div class="audit-qa">~30% людей хотя бы раз уходили с новой работы в первые 90 дней. <span class="audit-src">Jobvite, 2018</span></div><div class="audit-yn"><button type="button" data-v="y" aria-pressed="false">Да</button><button type="button" data-v="n" aria-pressed="false">Нет</button></div></div>
           <div class="audit-q"><div class="audit-qq">Не считали, сколько стоит уход сотрудника?</div><div class="audit-qa">Замена одного человека стоит 50–200% его годовой зарплаты. <span class="audit-src">Gallup, 2019</span></div><div class="audit-yn"><button type="button" data-v="y" aria-pressed="false">Да</button><button type="button" data-v="n" aria-pressed="false">Нет</button></div></div>
-          <div class="audit-q"><div class="audit-qq">Сотрудники по сто раз спрашивают одно и то же?</div><div class="audit-qa">5,3 часа в неделю уходит на ожидание ответов и поиск того, что кто-то уже знает. <span class="audit-src">Panopto, 2018</span></div><div class="audit-yn"><button type="button" data-v="y" aria-pressed="false">Да</button><button type="button" data-v="n" aria-pressed="false">Нет</button></div></div>
+          <div class="audit-q"><div class="audit-qq">Сотрудники по сто раз спрашивают одно и то же?</div><div class="audit-qa">5,3 часа в неделю уходит на ожидание ответов и поиск того, что кто-то уже знает. <span class="audit-src">Panopto, 2018</span></div><div class="audit-yn"><button type="button" data-v="y" aria-pressed="false">Да</button><button type="button" data-v="n" aria-pressed="false">Нет</button></div></div>
         </div>
         <div class="audit-score" id="auditScore" aria-live="polite">Отметьте, что про вас.</div>
       </div>
@@ -2094,9 +2130,9 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
       <details class="audit-more">
         <summary>С чем чаще всего приходят</summary>
         <div class="audit-rows">
-          <div class="audit-row"><div class="audit-n">5 недель</div><div class="audit-t"><b>Долгий найм.</b> Вакансия закрывается вручную, кандидаты уходят к конкурентам.</div></div>
+          <div class="audit-row"><div class="audit-n">5 недель</div><div class="audit-t"><b>Долгий найм.</b> Вакансия закрывается вручную, кандидаты уходят к конкурентам.</div></div>
           <div class="audit-row"><div class="audit-n">50–200%</div><div class="audit-t"><b>Текучесть.</b> Годовой зарплаты стоит замена одного сотрудника. <span class="audit-src">Gallup, 2019</span></div></div>
-          <div class="audit-row"><div class="audit-n">~30%</div><div class="audit-t"><b>Ранний уход</b> в первые 90 дней. <span class="audit-src">Jobvite, 2018</span></div></div>
+          <div class="audit-row"><div class="audit-n">~30%</div><div class="audit-t"><b>Ранний уход</b> в первые 90 дней. <span class="audit-src">Jobvite, 2018</span></div></div>
           <div class="audit-row"><div class="audit-n">5,3 ч</div><div class="audit-t"><b>Ручная рутина</b> каждую неделю на сотрудника. <span class="audit-src">Panopto, 2018</span></div></div>
         </div>
       </details>
@@ -2127,11 +2163,11 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <div class="kb-cards" style="grid-template-columns:1fr;">
           <div class="kb-card">
             <div class="ktitle">−40% · Сокращение срока закрытия вакансий</div>
-            <div class="ktext">«Найм строился на ручном сорсинге и занимал 5 недель. После перестройки процесса перешли на входящий поток — срок закрытия сократился до 3 недель.»</div>
+            <div class="ktext">«Найм строился на ручном сорсинге и занимал 5 недель. После перестройки процесса перешли на входящий поток — срок закрытия сократился до 3 недель.»</div>
             <div class="ktext" style="margin-top:10px; color:rgba(255,255,255,0.55); font-weight:500;">HR-директор · Геймдев, 80+ сотрудников</div>
           </div>
           <div class="kb-card">
-            <div class="ktitle">180 000 ₽ · Экономия в год на HR-рутине</div>
+            <div class="ktitle">180 000 ₽ · Экономия в год на HR-рутине</div>
             <div class="ktext">«Рутинные коммуникации с кандидатами съедали часы каждую неделю. После автоматизации команда перестала тратить время на то, что можно делегировать боту.»</div>
             <div class="ktext" style="margin-top:10px; color:rgba(255,255,255,0.55); font-weight:500;">CEO · Геймдев, 80+ сотрудников</div>
           </div>
@@ -2209,7 +2245,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
                 </div>
               </div>
               <div class="bar-rows">
-                <div class="stat-row"><span>Экономия на HR-рутине</span><b>180 000 ₽/год</b></div>
+                <div class="stat-row"><span>Экономия на HR-рутине</span><b>180 000 ₽/год</b></div>
               </div>
               <img class="res-person" src="/assets/people/3646.webp" srcset="/assets/people/3646-240.webp 240w, /assets/people/3646-360.webp 360w, /assets/people/3646.webp 738w" sizes="(max-width:620px) 24vw, 738px" alt="" width="738" height="1100" loading="lazy">
             </div>
@@ -2225,7 +2261,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q" onclick="toggleFaq(this)">Подойдёт ли это для нашей сферы?<span>+</span></button>
-              <div class="faq-a"><p>Работаю с компаниями до 300 человек в IT, ритейле, строительстве, производстве и сервисе. HR-процессы везде ломаются одинаково: ручная рутина, хаос в найме, слабый онбординг. Если у вас есть сотрудники — это работает.</p></div>
+              <div class="faq-a"><p>Работаю с компаниями до 300 человек в IT, ритейле, строительстве, производстве и сервисе. HR-процессы везде ломаются одинаково: ручная рутина, хаос в найме, слабый онбординг. Если у вас есть сотрудники — это работает.</p></div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q" onclick="toggleFaq(this)">Мы уже пробовали автоматизацию — не зашло<span>+</span></button>
@@ -2237,7 +2273,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
 
     <div class="funnel-cta">
       <a href="https://t.me/HR_Ignatiy" target="_blank" rel="noopener">Получить бесплатный аудит</a>
-      <span>Диагностика бесплатна · ответ за 24 часа</span>
+      <span>Диагностика бесплатна · ответ за 24 часа</span>
     </div>
   </div>
 </div>
@@ -2292,7 +2328,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <p>В общем, если вы тут все еще ради инструкции, как действовать, то я описал ее только что. Простая воронка, несколько этапов. Обязательно найдется тот самый кандидат. Главное — не ленитесь, и к вам придет человек, который будет приносить деньги компании от года к году. А за бесплатной консультацией вы знаете, куда писать)</p>
       </details>
       <h3 class="funnel-article-h face-h"><img class="face-av" src="/assets/people/av-calm.webp" alt="" width="240" height="240" loading="lazy">А теперь о том, как работаю я</h3>
-      <p class="funnel-lead">Предварительные результаты вы получите еще в течение первой недели, а полное закрытие вакансии — до трех недель. Вакансия будет закрыта под ключ, а платите только после выхода специалиста. Ниже вы можете видеть пример того, как будет выстроена моя работа. Я пропущу через себя около 400 релевантных резюме, чтобы выбрать 20 лучших, из которых только 5 человек дойдут до вас, чтобы вы смогли выбрать человека под себя.</p>
+      <p class="funnel-lead">Предварительные результаты вы получите еще в течение первой недели, а полное закрытие вакансии — до трех недель. Вакансия будет закрыта под ключ, а платите только после выхода специалиста. Ниже вы можете видеть пример того, как будет выстроена моя работа. Я пропущу через себя около 400 релевантных резюме, чтобы выбрать 20 лучших, из которых только 5 человек дойдут до вас, чтобы вы смогли выбрать человека под себя.</p>
 
       <div class="funnel-page-section">
         <h4>Воронка подбора</h4>
@@ -2321,7 +2357,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           <div class="fstep"><div class="fnum">01</div><div class="ftitle">Анализ вакансии</div><div class="ftext">Снимаю бриф, точно составляя портрет кандидата.</div></div>
           <div class="fstep"><div class="fnum">02</div><div class="ftitle">Поиск кандидатов</div><div class="ftext">Ищу резюме именно там, где сейчас находятся лучшие специалисты в вашей сфере.</div></div>
           <div class="fstep"><div class="fnum">03</div><div class="ftitle">Интервью</div><div class="ftext">Провожу 20 интервью с самыми релевантными кандидатами на предмет полного соответствия именно вашему портрету кандидата.</div></div>
-          <div class="fstep"><div class="fnum">04</div><div class="ftitle">Вы подключаетесь только тут</div><div class="ftext">Отправляю вам 5 финалистов, из которых вы выбираете, сколько угодно человек, которых хотите прособеседовать.</div></div>
+          <div class="fstep"><div class="fnum">04</div><div class="ftitle">Вы подключаетесь только тут</div><div class="ftext">Отправляю вам 5 финалистов, из которых вы выбираете, сколько угодно человек, которых хотите прособеседовать.</div></div>
           <div class="fstep"><div class="fnum">05</div><div class="ftitle">Оффер и выход</div><div class="ftext">По итогам ваших собеседований делаем 1 оффер, и человек приступает к работе.</div></div>
         </div>
       </div>
@@ -2330,15 +2366,15 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <h4>Кейсы</h4>
         <div class="funnel-cases">
           <div class="funnel-case">
-            <b>Продуктовая IT-команда, 40 человек</b>
-            <p>Закрыли 6 инженерных позиций за 5 недель вместо привычных 3 месяцев: перестроили воронку, ускорили скрининг и синхронизировали интервью с нанимающими менеджерами.</p>
+            <b>Продуктовая IT-команда, 40 человек</b>
+            <p>Закрыли 6 инженерных позиций за 5 недель вместо привычных 3 месяцев: перестроили воронку, ускорили скрининг и синхронизировали интервью с нанимающими менеджерами.</p>
           </div>
           <div class="funnel-case">
             <b>Геймдев-команда, 80+ человек</b>
             <p>Скорость закрытия вакансий после перестройки воронки:</p>
             <div class="speed-cmp">
-              <div class="speed-cmp-row"><span>Ручной сорсинг</span><i style="--w:100%"></i><em>5 недель</em></div>
-              <div class="speed-cmp-row after"><span>Входящий поток</span><i style="--w:60%"></i><em>3 недели</em></div>
+              <div class="speed-cmp-row"><span>Ручной сорсинг</span><i style="--w:100%"></i><em>5 недель</em></div>
+              <div class="speed-cmp-row after"><span>Входящий поток</span><i style="--w:60%"></i><em>3 недели</em></div>
             </div>
           </div>
         </div>
@@ -2375,7 +2411,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <div class="funnel-page-section">
           <h4 class="ov-h">Пример из практики</h4>
           <p class="ov-sub">AppFox.ru — параллельный найм SMM-специалиста</p>
-          <p class="ov-case">Задача была найти SMM-специалиста для компании, где нет фултайм-занятости по одному проекту. Двое предыдущих не подошли. Мы взяли 3 кандидатов одновременно на реальные задачи по 1–2 часа в день, при этом никто не уволился с текущего места. В&nbsp;итоге нашли лучшего специалиста за всю историю компании — с нужной скоростью, качеством и коммуникацией.</p>
+          <p class="ov-case">Задача была найти SMM-специалиста для компании, где нет фултайм-занятости по одному проекту. Двое предыдущих не подошли. Мы взяли 3 кандидатов одновременно на реальные задачи по 1–2 часа в день, при этом никто не уволился с текущего места. В&nbsp;итоге нашли лучшего специалиста за всю историю компании — с нужной скоростью, качеством и коммуникацией.</p>
         </div>
 
         <div class="funnel-page-section">
@@ -2383,7 +2419,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           <p class="ov-sub">Почему найм — самая дорогая HR-задача, если не выстроить процесс</p>
           <div class="kb-stats k4">
             <div class="kb-stat"><div class="kval">до 200%</div><div class="klabel">от годовой зарплаты — стоимость замены одного сотрудника по оценке Gallup (2019)</div></div>
-            <div class="kb-stat"><div class="kval">24–64 дня</div><div class="klabel">— медианный срок найма в 2025 году в зависимости от сферы, по данным «Поток Рекрутмент» (25&nbsp;000+ вакансий)</div></div>
+            <div class="kb-stat"><div class="kval">24–64 дня</div><div class="klabel">— медианный срок найма в 2025 году в зависимости от сферы, по данным «Поток Рекрутмент» (25&nbsp;000+ вакансий)</div></div>
             <div class="kb-stat"><div class="kval">−40%</div><div class="klabel">стоимость найма после выстраивания внутреннего процесса подбора</div></div>
             <div class="kb-stat"><div class="kval">×2</div><div class="klabel">быстрее закрываются повторные вакансии после автоматизации воронки</div></div>
           </div>
@@ -2405,9 +2441,9 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <div class="funnel-page-section">
           <h4 class="ov-h">Частые вопросы об автоматизации найма</h4>
           <div class="ov-faq">
-            <details><summary>За сколько времени можно выстроить процесс найма?</summary><p>Базовую систему найма для одной-двух ролей выстраиваем за 2-3 недели. Полноценная воронка с аналитикой и автоматизацией для 3-5 ролей — 4-6 недель. Сроки зависят от готовности команды и сложности профилей кандидатов.</p></details>
-            <details><summary>Что такое параллельный найм и когда он подходит?</summary><p>Параллельный найм — когда несколько кандидатов одновременно выполняют небольшое реальное тестовое задание (1-2 часа). Никто не увольняется с текущего места — просто пробуют поработать с вами. Это снимает риск найма «не того» человека. Подходит для ролей с чёткими задачами: маркетинг, продажи, операционные должности.</p></details>
-            <details><summary>Нужна ли ATS-система для автоматизации найма?</summary><p>Не обязательно. Для компаний до 100 человек с 1-2 открытыми вакансиями в месяц достаточно Google Таблиц с правильной структурой. ATS (Huntflow, Potok, HeadHunter TalentFeed) имеет смысл при найме 5+ человек в месяц — тогда экономия времени оправдывает стоимость.</p></details>
+            <details><summary>За сколько времени можно выстроить процесс найма?</summary><p>Базовую систему найма для одной-двух ролей выстраиваем за 2-3 недели. Полноценная воронка с аналитикой и автоматизацией для 3-5 ролей — 4-6 недель. Сроки зависят от готовности команды и сложности профилей кандидатов.</p></details>
+            <details><summary>Что такое параллельный найм и когда он подходит?</summary><p>Параллельный найм — когда несколько кандидатов одновременно выполняют небольшое реальное тестовое задание (1-2 часа). Никто не увольняется с текущего места — просто пробуют поработать с вами. Это снимает риск найма «не того» человека. Подходит для ролей с чёткими задачами: маркетинг, продажи, операционные должности.</p></details>
+            <details><summary>Нужна ли ATS-система для автоматизации найма?</summary><p>Не обязательно. Для компаний до 100 человек с 1-2 открытыми вакансиями в месяц достаточно Google Таблиц с правильной структурой. ATS (Huntflow, Potok, HeadHunter TalentFeed) имеет смысл при найме 5+ человек в месяц — тогда экономия времени оправдывает стоимость.</p></details>
             <details><summary>Как посчитать реальную стоимость найма в нашей компании?</summary><p>Считаем несколько составляющих: время HR и руководителей на отбор, публикацию вакансий, обучение нового сотрудника, потери производительности пока вакансия открыта. Обычно реальная стоимость найма заметно выше того, что компания видит в бюджете. Определяем это на первом аудите.</p></details>
             <details><summary>Работаете ли вы с компаниями без HR-отдела?</summary><p>Да, большинство клиентов — именно такие компании. Найм ведут руководители или собственник. Выстраиваю систему под них: минимум времени на процесс, максимум предсказуемости результата. После внедрения руководитель закрывает вакансию в 2 раза быстрее и с меньшим количеством ошибок.</p></details>
             <details><summary>Можно ли снизить зависимость от рекрутинговых агентств?</summary><p>Да, это одна из частых целей клиентов. Агентства берут 15-20% от годовой зарплаты за каждого нанятого — при 10 наймах в год это существенные деньги. После выстраивания внутреннего процесса компания закрывает большинство вакансий самостоятельно. Агентства остаются только для редких или узкоспециализированных ролей.</p></details>
@@ -2489,8 +2525,8 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           </svg>
           <div class="kb-diagram-axis"><span>Старт</span><span>Полная производительность</span></div>
           <div class="kb-diagram-legend">
-            <span class="lc-item"><span class="lc-dot" style="background:#ef4444"></span>С базой знаний — 3 недели</span>
-            <span class="lc-item"><span class="lc-dot" style="background:#3b82f6"></span>Без базы — 6 недель</span>
+            <span class="lc-item"><span class="lc-dot" style="background:#ef4444"></span>С базой знаний — 3 недели</span>
+            <span class="lc-item"><span class="lc-dot" style="background:#3b82f6"></span>Без базы — 6 недель</span>
           </div>
         </div>
       </div>
@@ -2509,8 +2545,8 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
       <div class="funnel-page-section">
         <h4>Кейс</h4>
         <div class="funnel-case">
-          <b>Отдел продаж, 25 человек</b>
-          <p>Построили базу знаний с регламентами и скриптами: время выхода новых менеджеров на полную мощность сократилось с 6 недель до 3, а количество вопросов в общем чате упало на 60%.</p>
+          <b>Отдел продаж, 25 человек</b>
+          <p>Построили базу знаний с регламентами и скриптами: время выхода новых менеджеров на полную мощность сократилось с 6 недель до 3, а количество вопросов в общем чате упало на 60%.</p>
         </div>
       </div>
     </div>
@@ -2552,7 +2588,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           <div class="ret-legend"><span><i class="l-stay"></i>остались</span><span><i class="l-gone"></i>ушли</span><span><i class="l-keep"></i>можно было удержать</span></div>
           <div class="ret-ctl"><label for="retT">Уходят за год <output id="retTo"></output></label><input type="range" id="retT" min="5" max="60" step="1" value="25"></div>
           <p class="ret-say" id="retSay" aria-live="polite"></p>
-          <div class="ret-src">42% ушедших говорят, что руководитель или компания могли их удержать. Gallup, 2024, опрос 717 человек.</div>
+          <div class="ret-src">42% ушедших говорят, что руководитель или компания могли их удержать. Gallup, 2024, опрос 717 человек.</div>
         </div>
       </div>
 
@@ -2601,7 +2637,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <div class="funnel-case unit-calc">
           <div class="ret-title">Посчитайте сами: окупается ли сотрудник</div>
           <div class="calc-row">
-            <div class="calc-row-lbl"><span>Оклад сотрудника</span><b id="unitSalaryVal">100 000 ₽</b></div>
+            <div class="calc-row-lbl"><span>Оклад сотрудника</span><b id="unitSalaryVal">100 000 ₽</b></div>
             <input type="range" min="30000" max="400000" step="5000" value="100000" id="unitSalary" class="calc-slider" oninput="unitCalcUpdate()">
           </div>
           <div class="calc-row">
@@ -2609,24 +2645,24 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
             <input type="range" min="0" max="60" step="5" value="30" id="unitOverhead" class="calc-slider" oninput="unitCalcUpdate()">
           </div>
           <div class="calc-row">
-            <div class="calc-row-lbl"><span>Доход, который сотрудник приносит компании <button type="button" class="calc-howto-btn" aria-expanded="false" aria-controls="unitHowto" onclick="toggleUnitHowto(this)">Как посчитать <i>›</i></button></span><b id="unitRevenueVal">250 000 ₽</b></div>
+            <div class="calc-row-lbl"><span>Доход, который сотрудник приносит компании <button type="button" class="calc-howto-btn" aria-expanded="false" aria-controls="unitHowto" onclick="toggleUnitHowto(this)">Как посчитать <i>›</i></button></span><b id="unitRevenueVal">250 000 ₽</b></div>
             <input type="range" min="0" max="1000000" step="10000" value="250000" id="unitRevenue" class="calc-slider" oninput="unitCalcUpdate()">
             <div class="calc-howto-wrap" id="unitHowto" aria-hidden="true" inert><div class="calc-howto-inner"><div class="calc-howto-body">
                 <p>Точной формулы для одного человека нет — считают по-разному в зависимости от роли. Три способа, от простого к точному.</p>
                 <h5>1. Выручка или прибыль на сотрудника — по всей компании</h5>
                 <p><span class="f">Выручка / среднесписочная численность</span></p>
-                <p>Пример: выручка 120 млн ₽ в год, 40 человек — 3 млн ₽ на сотрудника. Честнее — по прибыли: <span class="f">чистая прибыль / численность</span>. Это средний показатель, а не вклад конкретного человека: он полезен, чтобы сравнивать годы между собой или себя с конкурентами.</p>
+                <p>Пример: выручка 120 млн ₽ в год, 40 человек — 3 млн ₽ на сотрудника. Честнее — по прибыли: <span class="f">чистая прибыль / численность</span>. Это средний показатель, а не вклад конкретного человека: он полезен, чтобы сравнивать годы между собой или себя с конкурентами.</p>
                 <h5>2. Отдача на вложения в персонал (Human Capital ROI)</h5>
                 <p><span class="f">(Выручка − (все расходы − ФОТ)) / ФОТ</span></p>
-                <p>Показывает, сколько рублей приносит каждый рубль, потраченный на людей. 1,8 — значит, на 1 ₽ зарплаты компания получает 1,8 ₽. Меньше 1 — люди стоят дороже, чем приносят.</p>
+                <p>Показывает, сколько рублей приносит каждый рубль, потраченный на людей. 1,8 — значит, на 1 ₽ зарплаты компания получает 1,8 ₽. Меньше 1 — люди стоят дороже, чем приносят.</p>
                 <h5>3. Вклад конкретного сотрудника — для производства</h5>
                 <p>Лучше всего считается для ролей с измеримой выработкой — сварщиков, гибщиков, шлифовщиков:</p>
                 <p><span class="f">Выработка за месяц × маржинальная прибыль с единицы − полная стоимость сотрудника</span></p>
                 <p>Пример со сварщиком:</p>
                 <ul>
-                  <li>варит 40 изделий в месяц, с каждого компания зарабатывает 5 000 ₽ сверх материалов — 200 000 ₽;</li>
-                  <li>полная стоимость: зарплата 90 000 ₽ + страховые взносы ~30% (27 000 ₽) + инструмент, спецодежда, рабочее место ~10 000 ₽ — около 127 000 ₽;</li>
-                  <li><b>вклад — около 73 000 ₽ в месяц</b>, отдача 1,57.</li>
+                  <li>варит 40 изделий в месяц, с каждого компания зарабатывает 5 000 ₽ сверх материалов — 200 000 ₽;</li>
+                  <li>полная стоимость: зарплата 90 000 ₽ + страховые взносы ~30% (27 000 ₽) + инструмент, спецодежда, рабочее место ~10 000 ₽ — около 127 000 ₽;</li>
+                  <li><b>вклад — около 73 000 ₽ в месяц</b>, отдача 1,57.</li>
                 </ul>
                 <p>Берите именно полную стоимость, а не только оклад — иначе результат будет завышен.</p>
                 <h5>А инженер, HR, бухгалтер?</h5>
@@ -2643,11 +2679,11 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           <div class="unit-outs">
             <div class="calc-output">
               <div class="calc-output-lbl">Полная стоимость сотрудника</div>
-              <div class="calc-output-val unit-cost" id="unitCostOutput">130 000 ₽ / мес</div>
+              <div class="calc-output-val unit-cost" id="unitCostOutput">130 000 ₽ / мес</div>
             </div>
             <div class="calc-output">
               <div class="calc-output-lbl">Юнит-экономика сотрудника</div>
-              <div class="calc-output-val" id="unitMarginOutput">+120 000 ₽/мес</div>
+              <div class="calc-output-val" id="unitMarginOutput">+120 000 ₽/мес</div>
             </div>
           </div>
         </div>
@@ -2671,7 +2707,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <div class="ret-text">
       <details class="funnel-article">
         <summary>Как самому понять, сколько сейчас стоит специалист</summary>
-        <p>Самая частая история: вакансия висит третий месяц, откликов мало, а те, кто пришёл, пропадают после слов о зарплате. И тут выясняется, что вилку ставили года два назад и с тех пор не трогали. А рынок за это время ушёл вперёд: по данным Росстата, средняя зарплата в России выросла на 18,3% в 2024 году и ещё на 13,5% в 2025-м. <span class="audit-src">Росстат</span></p>
+        <p>Самая частая история: вакансия висит третий месяц, откликов мало, а те, кто пришёл, пропадают после слов о зарплате. И тут выясняется, что вилку ставили года два назад и с тех пор не трогали. А рынок за это время ушёл вперёд: по данным Росстата, средняя зарплата в России выросла на 18,3% в 2024 году и ещё на 13,5% в 2025-м. <span class="audit-src">Росстат</span></p>
         <p>Что можно сделать самому. Откройте hh.ru и посмотрите 5–10 похожих вакансий, именно свежих, за последний месяц. Спросите у кандидатов, которые вам отказали, на какую сумму они рассчитывали (на удивление, многие честно отвечают). И не зацикливайтесь только на деньгах: иногда проигрывают из-за того, что ответили кандидату через неделю, а конкурент — через день.</p>
         <p>Если после этого всё равно непонятно, почему не идут люди, вы знаете, куда писать)</p>
       </details>
@@ -2689,7 +2725,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           </div>
           <div class="w-big" id="mkBig" aria-live="polite"></div>
           <p class="ret-say" id="mkSay"></p>
-          <div class="ret-src">Средняя зарплата в России выросла на 18,3% в 2024 году и на 13,5% в 2025-м (Росстат). Это средний рост по стране: в вашей нише он может быть другим.</div>
+          <div class="ret-src">Средняя зарплата в России выросла на 18,3% в 2024 году и на 13,5% в 2025-м (Росстат). Это средний рост по стране: в вашей нише он может быть другим.</div>
         </div>
       </div>
 
@@ -2741,7 +2777,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           <div class="ret-ctl"><label for="hrbpH">HR-задач в неделю <output id="hrbpHo"></output></label><input type="range" id="hrbpH" min="1" max="40" step="1" value="6"></div>
           <div class="w-big" id="hrbpBig" aria-live="polite"></div>
           <p class="ret-say" id="hrbpSay"></p>
-          <div class="ret-src">Считаем от полной ставки: 40 часов в неделю. Прикиньте, сколько часов в неделю у вас уходит на найм, адаптацию, документы и разговоры с людьми.</div>
+          <div class="ret-src">Считаем от полной ставки: 40 часов в неделю. Прикиньте, сколько часов в неделю у вас уходит на найм, адаптацию, документы и разговоры с людьми.</div>
         </div>
       </div>
 
@@ -2759,13 +2795,13 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
       <section class="ov-block" id="hr-dlya-malogo-biznesa" aria-labelledby="h-small-biz">
         <div class="eyebrow">HR для малого бизнеса</div>
         <h3 class="ov-title" id="h-small-biz">Штатный HR-директор не нужен. Нужны работающие HR-процессы.</h3>
-        <p class="funnel-lead">Помогаю компаниям до 300 человек выстроить найм, онбординг и кадровый учёт — без дорогого штатного специалиста.</p>
+        <p class="funnel-lead">Помогаю компаниям до 300 человек выстроить найм, онбординг и кадровый учёт — без дорогого штатного специалиста.</p>
 
         <div class="funnel-page-section">
           <h4 class="ov-h">HR консультант vs штатный HR</h4>
-          <p class="ov-sub">Почему для компаний до 300 человек консультант выгоднее</p>
+          <p class="ov-sub">Почему для компаний до 300 человек консультант выгоднее</p>
           <div class="kb-cards">
-            <div class="kb-card"><div class="ktitle">Дешевле в 3-5 раз</div><div class="ktext">Штатный HR-директор стоит от 150 000 руб/мес. Консультант решает конкретную задачу за фиксированную стоимость.</div></div>
+            <div class="kb-card"><div class="ktitle">Дешевле в 3-5 раз</div><div class="ktext">Штатный HR-директор стоит от 150 000 руб/мес. Консультант решает конкретную задачу за фиксированную стоимость.</div></div>
             <div class="kb-card"><div class="ktitle">Фокус на результате</div><div class="ktext">Консультант приходит решить задачу и уходит. Никакой офисной политики и имитации занятости.</div></div>
             <div class="kb-card"><div class="ktitle">Быстрый старт</div><div class="ktext">Не нужно месяц искать и ещё месяц вводить в курс дела. Начинаем работу сразу.</div></div>
             <div class="kb-card"><div class="ktitle">Система остаётся у вас</div><div class="ktext">После работы у вас остаются процессы, инструменты и знания — не зависимость от одного человека.</div></div>
@@ -2787,7 +2823,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           <h4 class="ov-h">Вам подойдёт, если</h4>
           <p class="ov-sub">Работаю онлайн с русскоязычными компаниями</p>
           <div class="kb-cards c3">
-            <div class="kb-card"><div class="ktitle">Компания 20-300 человек</div><div class="ktext">Уже не стартап, но ещё нет выстроенных HR-процессов. Самый частый клиент.</div></div>
+            <div class="kb-card"><div class="ktitle">Компания 20-300 человек</div><div class="ktext">Уже не стартап, но ещё нет выстроенных HR-процессов. Самый частый клиент.</div></div>
             <div class="kb-card"><div class="ktitle">Работаете онлайн или удалённо</div><div class="ktext">Команда распределена по городам или странам — работаю с такими компаниями постоянно.</div></div>
             <div class="kb-card"><div class="ktitle">Растёте и нанимаете</div><div class="ktext">Найм участился, начались проблемы с адаптацией или кадровым учётом — самое время навести порядок.</div></div>
           </div>
@@ -2797,9 +2833,9 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           <h4 class="ov-h">HR в малом бизнесе: почему это важно</h4>
           <p class="ov-sub">Что происходит когда HR-процессов нет или они не выстроены</p>
           <div class="kb-stats k4">
-            <div class="kb-stat"><div class="kval">150 000 ₽</div><div class="klabel">от — минимальная зарплата HR-директора в найм. Консультант обходится в 3-5 раз дешевле</div></div>
+            <div class="kb-stat"><div class="kval">150 000 ₽</div><div class="klabel">от — минимальная зарплата HR-директора в найм. Консультант обходится в 3-5 раз дешевле</div></div>
             <div class="kb-stat"><div class="kval">+82%</div><div class="klabel">к удержанию новичков в компаниях с сильным онбордингом (Brandon Hall Group, 2015)</div></div>
-            <div class="kb-stat"><div class="kval">2-4 нед.</div><div class="klabel">— срок выстраивания базовых HR-процессов с нуля для компании до 100 человек</div></div>
+            <div class="kb-stat"><div class="kval">2-4 нед.</div><div class="klabel">— срок выстраивания базовых HR-процессов с нуля для компании до 100 человек</div></div>
             <div class="kb-stat"><div class="kval">до ×3,5</div><div class="klabel">выше рост выручки у компаний с сильным управлением персоналом (BCG, опрос 4&nbsp;200+ менеджеров, 2012)</div></div>
           </div>
         </div>
@@ -2810,19 +2846,19 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
           <div class="kb-cards c3">
             <div class="kb-card"><div class="ktitle">HR-аудит</div><div class="ktext">Разовая диагностика всех HR-процессов. Получаете отчёт: где теряете деньги, какие риски есть прямо сейчас, и что нужно исправить в первую очередь. Подходит если нужно понять текущую ситуацию или получить независимый взгляд со стороны.</div></div>
             <div class="kb-card"><div class="ktitle">Проектная работа</div><div class="ktext">Выстраиваем один конкретный процесс — найм, онбординг или кадровый учёт — под ключ. Фиксированный результат, фиксированная стоимость. Подходит если есть конкретная боль которую нужно решить.</div></div>
-            <div class="kb-card"><div class="ktitle">HR на аутсорсе</div><div class="ktext">Веду HR-функцию компании на постоянной основе — несколько часов в неделю. Нанимаю вместе с вами, слежу за онбордингом, консультирую по сложным ситуациям. Альтернатива штатному HR для компаний до 100 человек.</div></div>
+            <div class="kb-card"><div class="ktitle">HR на аутсорсе</div><div class="ktext">Веду HR-функцию компании на постоянной основе — несколько часов в неделю. Нанимаю вместе с вами, слежу за онбордингом, консультирую по сложным ситуациям. Альтернатива штатному HR для компаний до 100 человек.</div></div>
           </div>
         </div>
 
         <div class="funnel-page-section">
           <h4 class="ov-h">Частые вопросы о HR для малого бизнеса</h4>
           <div class="ov-faq">
-            <details><summary>С какого размера компании имеет смысл строить HR-процессы?</summary><p>Уже с 10-15 человек в компании возникают задачи которые требуют системного подхода: найм, адаптация, удержание. Если вы нанимаете хотя бы 2-3 человека в год и сталкиваетесь с тем что люди уходят или долго выходят на результат — пора выстраивать процессы. Чем раньше, тем дешевле обходится каждый последующий найм.</p></details>
+            <details><summary>С какого размера компании имеет смысл строить HR-процессы?</summary><p>Уже с 10-15 человек в компании возникают задачи которые требуют системного подхода: найм, адаптация, удержание. Если вы нанимаете хотя бы 2-3 человека в год и сталкиваетесь с тем что люди уходят или долго выходят на результат — пора выстраивать процессы. Чем раньше, тем дешевле обходится каждый последующий найм.</p></details>
             <details><summary>Сколько стоят услуги HR-консультанта?</summary><p>Стоимость зависит от формата и объёма работ. HR-аудит — разовая услуга с фиксированной ценой. Проектная работа (выстраивание одного процесса) — от нескольких недель, стоимость обсуждается на старте и не меняется. HR на аутсорсе — ежемесячная подписка. В любом случае первый разговор бесплатный — после него у вас будет понимание объёма и ориентировочная стоимость.</p></details>
-            <details><summary>Как быстро появятся первые результаты?</summary><p>Первые изменения видны уже в процессе работы — как правило на 2-3 неделе. Например, воронка найма начинает работать ещё до финала проекта. Измеримые результаты (снижение текучести, сокращение времени найма) видны через 1-3 месяца после внедрения — именно поэтому фиксируем baseline в начале.</p></details>
+            <details><summary>Как быстро появятся первые результаты?</summary><p>Первые изменения видны уже в процессе работы — как правило на 2-3 неделе. Например, воронка найма начинает работать ещё до финала проекта. Измеримые результаты (снижение текучести, сокращение времени найма) видны через 1-3 месяца после внедрения — именно поэтому фиксируем baseline в начале.</p></details>
             <details><summary>Вы работаете только с российскими компаниями?</summary><p>Работаю со всеми русскоязычными компаниями — Россия, Казахстан, Беларусь, другие страны СНГ, а также международные компании с русскоязычными командами. Работаю полностью удалённо, поэтому география не ограничение. Работаю на русском, могу и на английском.</p></details>
             <details><summary>Чем HR-консультант отличается от HR-аутсорсинга?</summary><p>HR-аутсорсинг — это обычно кадровое делопроизводство и расчёт зарплаты, то есть административная функция. HR-консультант работает со стратегией и процессами: как нанимать, как удерживать, как строить культуру. Я делаю и то, и другое: веду кадровый учёт на аутсорсинге и выстраиваю процессы и автоматизацию — то, что влияет на результат бизнеса, а не только закрывает юридические требования.</p></details>
-            <details><summary>Что если нам нужна помощь только с одним процессом?</summary><p>Отлично — именно так и начинает большинство клиентов. Выбираем самое болезненное место: обычно это либо найм (вакансии висят месяцами) либо текучесть (люди уходят в первые 3 месяца). Решаем эту задачу, получаете измеримый результат. Дальше — по желанию.</p></details>
+            <details><summary>Что если нам нужна помощь только с одним процессом?</summary><p>Отлично — именно так и начинает большинство клиентов. Выбираем самое болезненное место: обычно это либо найм (вакансии висят месяцами) либо текучесть (люди уходят в первые 3 месяца). Решаем эту задачу, получаете измеримый результат. Дальше — по желанию.</p></details>
           </div>
         </div>
       </section>
@@ -2878,7 +2914,7 @@ html[data-theme="dark"] .field{background:radial-gradient(38% 52% at 70% 72%,#5a
         <p>Ну короче, я тогда работал в IT-компании, которая занималась аутсорсинговой разработкой игр. Это когда вы считаете, что нужна своя версия ГТА&nbsp;5, только с драконами, идёте к нам, и мы её разрабатываем. Естественно, распределённая по всему миру команда, безумный HR-директор, который проводил 100 опросов в секунду, но и знал всё наперёд.</p>
         <p>А я всё время всё забывал. То сотрудника пропущу, то вопрос не запишу, а иногда просто уходил в найм с головой, и было вообще не до опросов. А зачем я вообще на этих опросах, я не понимал. Я просто отправлял готовые вопросы и записывал ответы в Гугл-таблицу.</p>
         <p>В общем, посидел немного с ChatGPT, и через неделю у нас был готовый бот для Discord, который ничего не забывал, а самых сопротивляющихся сотрудников задалбывал так, что я первым в компании не пропустил ни одного человека по этим опросам.</p>
-        <p>Итого один простой чат-бот, живущий на моём компьютере, освободил мне 1 час в день, 5 часов в неделю. Учитывая мою зарплату в 75&nbsp;000&nbsp;₽, я бы стал филонить на 9&nbsp;375&nbsp;₽, или 12,5%. Но будем честными: мне просто накинули ещё задач, а бот стал бесплатно трудиться на благо компании.</p>
+        <p>Итого один простой чат-бот, живущий на моём компьютере, освободил мне 1 час в день, 5 часов в неделю. Учитывая мою зарплату в 75&nbsp;000&nbsp;₽, я бы стал филонить на 9&nbsp;375&nbsp;₽, или 12,5%. Но будем честными: мне просто накинули ещё задач, а бот стал бесплатно трудиться на благо компании.</p>
         <p>Короче, берёте ChatGPT в руки и говорите, что нужно. Код он за вас напишет, а дальше ручками) Сложного ничего нет. Ну а если хотите подключить человека с опытом, то куда писать, вы знаете, стоить это будет копейки)</p>
       </details>
       <h3 class="funnel-article-h face-h"><img class="face-av" src="/assets/people/av-calm.webp" alt="" width="240" height="240" loading="lazy">А теперь о том, как работаю я</h3>
@@ -3814,6 +3850,7 @@ Object.assign(hashOverlays,{'#tekuchest':['retentionCard','retentionOverlay'],'#
 })();
 
 </script>
+<script>(function(){var h=document.querySelector('.heap');if(!h||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;h.classList.add('pre');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){h.classList.remove('pre');o.disconnect()}},{threshold:.5}).observe(h)})()</script>
 <script>(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var r=[].slice.call(document.querySelectorAll('.rail')),q=0;
 function f(){q=0;var h=innerHeight;r.map(function(e){return[e,e.getBoundingClientRect()]}).forEach(function(x){if(x[1].bottom>-100&&x[1].top<h+100)x[0].style.setProperty('--s',Math.max(-.5,Math.min(.9,(h*.5-x[1].top)/h)).toFixed(3))})}
 addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()})()</script></body>
